@@ -101,12 +101,11 @@ class SampleRegistryTest {
         map.put(key, sample);
         assertEquals(sample, map.get(key));
 
-        // Изменяем поле ключа, участвующее в hashCode и equals, уже после вставки в HashMap
+       
         key.setSampleNumber(99);
 
-        // Поиск по изменённому ключу идёт в другую корзину -> null
         assertNull(map.get(key));
-        // Поиск по ключу со старыми значениями находит корзину, но equals возвращает false -> null
+        
         assertNull(map.get(new MutableSampleKey("iris", 1)));
         assertEquals(1, map.size());
     }
